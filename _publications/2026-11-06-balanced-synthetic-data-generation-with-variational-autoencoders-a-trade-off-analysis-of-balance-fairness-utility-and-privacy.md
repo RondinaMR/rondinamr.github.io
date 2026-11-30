@@ -12,7 +12,7 @@ url_politoiris: 'https://hdl.handle.net/11583/3017628'
 url_pdf: 'https://rondinamr.github.io/files/04-bsdg_1-postprint.pdf'
 preprint_pdf: 'https://rondinamr.github.io/files/04-bsdg_0-preprint.pdf'
 paper_url: 'https://link.springer.com/article/10.1007/s10489-026-07532-3'
-citation: 'M. Ullasci, M. Rondina, R. Coppola, F. Giobergia, A. De Cesare, M. Di Gregorio, G. Giordano, A. L. Maddaloni, S. Mantione, and L. Calò. 2026. Measuring Linguistic Bias in LLMs Across I.N.P.S. (Italian, Neapolitan, Parmesan and Sicilian) Dialect Corpora. In FAIEMA &apos;26: Proceedings of the 4th International Conference on Frontiers of Artificial Intelligence, Ethics, and Multidisciplinary Applications. https://doi.org/10.1145/3794786.3830782'
+citation: 'Rondina, M., Vetrò, A., Gilli, L. et al. Balanced synthetic data generation with variational AutoEncoders: a trade-off analysis of balance, fairness, utility and privacy. Appl Intell 56, 548 (2026). https://doi.org/10.1007/s10489-026-07532-3'
 authors: '<b>Marco Rondina</b>, Antonio Vetrò, Luca Gilli, Shalini Kurapati, Juan Carlos De Martin'
 ---
 
