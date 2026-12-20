@@ -1,0 +1,438 @@
+/* ==========================================================================
+   DARK MODE
+
+   Used when the visitor's system is set to dark mode (prefers-color-scheme),
+   on screens only, so printed pages stay dark on white. The light theme is
+   untouched: every rule here is inside the media query at the end of the file.
+   Each selector repeats the one of the light theme that it recolors, so it
+   wins by coming later in the stylesheet.
+   ========================================================================== */
+
+$dark-background         : #1b1d1f;
+$dark-background-raised  : #24272a; // footer, menus, tables, code
+$dark-background-hover   : #2f3337;
+$dark-border             : #34383c; // in place of $border-color
+$dark-border-strong      : #4a5055; // in place of $light-gray borders
+$dark-text               : #e1e4e6;
+$dark-text-muted         : #a5acb1; // menu, captions
+$dark-text-faint         : #6c7378; // disabled items
+$dark-link-hover         : mix(#fff, $link-color, 30%);
+$dark-code-text          : #a9b7b9; // code tokens that are dark gray in the light theme
+$dark-code-comment       : #7d9095;
+
+/* The rules are in a mixin so that a light/dark switch can reuse them later,
+   for example under html[data-theme="dark"]. */
+
+@mixin dark-mode {
+
+  /* Base elements */
+
+  body {
+    color: $dark-text;
+  }
+
+  ::-moz-selection {
+    color: $dark-background;
+    background: $link-color;
+  }
+
+  ::selection {
+    color: $dark-background;
+    background: $link-color;
+  }
+
+  u,
+  ins,
+  abbr[title],
+  abbr[data-original-title] {
+    border-bottom-color: $dark-text;
+  }
+
+  p > code,
+  a > code,
+  li > code,
+  figcaption > code,
+  td > code {
+    background: $dark-background-raised;
+    border-color: $dark-border;
+    box-shadow: none;
+  }
+
+  hr {
+    border-top-color: $dark-border;
+  }
+
+  figcaption {
+    color: $dark-text-muted;
+
+    a {
+      border-bottom-color: $dark-border-strong;
+
+      &:hover {
+        color: $dark-text;
+        border-bottom-color: $dark-text;
+      }
+    }
+  }
+
+  a.reversefootnote {
+    color: $dark-text-muted;
+  }
+
+  .well {
+    background-color: $dark-background-raised;
+    border-color: $dark-border;
+  }
+
+  .show-modal:before {
+    background-color: rgba($dark-background, 0.85);
+  }
+
+  .modal {
+    background: $dark-background-raised;
+    border-color: $dark-border;
+  }
+
+  .modal__actions {
+    border-top-color: $dark-border;
+  }
+
+  /* Social icons: those without a brand color (such as the location marker) are
+     black in the light theme. The rule for them also covers the RSS icon, so its
+     brand color is set again, and GitHub's near-black one is lightened. */
+
+  .social-icons {
+    .fa {
+      color: $dark-text;
+    }
+
+    .fa-rss,
+    .fa-rss-square {
+      color: $rss-color;
+    }
+
+    .fa-github,
+    .fa-github-alt,
+    .fa-github-square {
+      color: $dark-text;
+    }
+  }
+
+  /* Tables */
+
+  table,
+  th,
+  td {
+    border-color: $dark-border-strong;
+  }
+
+  thead {
+    background-color: $dark-background-raised;
+    border-bottom-color: $dark-border-strong;
+  }
+
+  /* Buttons */
+
+  .btn--inverse {
+    color: $dark-text-muted !important;
+    border-color: $dark-border-strong !important;
+    background-color: transparent;
+  }
+
+  /* Notices */
+
+  .notice {
+    background-color: mix($light-gray, $dark-background, 12%);
+
+    a:hover {
+      color: $dark-text;
+    }
+
+    code {
+      background-color: mix($light-gray, $dark-background, 20%);
+    }
+  }
+
+  @each $type, $color in (primary: $primary-color, info: $info-color, warning: $warning-color,
+                          success: $success-color, danger: $danger-color) {
+    .notice--#{$type} {
+      background-color: mix($color, $dark-background, 15%);
+
+      a:hover {
+        color: mix(#fff, $color, 40%);
+      }
+
+      code {
+        background-color: mix($color, $dark-background, 25%);
+      }
+    }
+  }
+
+  .notice--primary a {
+    color: $dark-text-muted;
+  }
+
+  /* Masthead and navigation */
+
+  .masthead {
+    border-bottom-color: $dark-border;
+  }
+
+  .masthead__inner-wrap a.active {
+    color: $dark-text;
+  }
+
+  .greedy-nav {
+    background: $dark-background;
+
+    a {
+      color: $dark-text-muted;
+
+      &:hover {
+        color: $dark-text;
+      }
+    }
+
+    .visible-links a:before {
+      background: $dark-text-faint;
+    }
+
+    .hidden-links {
+      background: $dark-background-raised;
+      border-color: $dark-border;
+      box-shadow: 0 0 10px rgba(#000, 0.6);
+
+      a:hover {
+        color: $dark-text;
+        background: $dark-background-hover;
+      }
+
+      &:before {
+        border-color: $dark-border transparent;
+      }
+
+      &:after {
+        border-color: $dark-background-raised transparent;
+      }
+
+      li {
+        border-bottom-color: $dark-border;
+      }
+    }
+  }
+
+  .nav__sub-title {
+    border-bottom-color: $dark-border;
+  }
+
+  .toc {
+    color: $dark-text-muted;
+    background-color: $dark-background-raised;
+    border-color: $dark-border;
+  }
+
+  .toc__menu a {
+    color: $dark-text-muted;
+    border-bottom-color: $dark-border;
+
+    &:hover {
+      color: $dark-text;
+      background: $dark-background-hover;
+    }
+  }
+
+  /* Pagination */
+
+  .pagination li a {
+    color: $dark-text-muted;
+    border-color: $dark-border-strong;
+
+    &:hover {
+      color: $dark-link-hover;
+    }
+
+    &.current {
+      color: #fff;
+    }
+
+    &.disabled {
+      color: $dark-text-faint;
+    }
+  }
+
+  .pagination--pager {
+    color: $dark-text-muted;
+    border-color: $dark-border-strong;
+
+    &:hover {
+      color: $dark-link-hover;
+    }
+
+    &.disabled {
+      color: $dark-text-faint;
+    }
+  }
+
+  .page__content + .pagination,
+  .page__meta + .pagination,
+  .comment__date + .pagination,
+  .page__share + .pagination,
+  .page__comments + .pagination {
+    border-top-color: $dark-border;
+  }
+
+  /* Footer */
+
+  .page__footer {
+    background-color: $dark-background-raised;
+    border-top-color: $dark-border;
+  }
+
+  /* Code blocks: the Solarized colors work on a dark background too, except the
+     dark gray used for plain tokens, the light gray used for comments, and the
+     orange and red, which are lightened to stay readable. */
+
+  div.highlighter-rouge,
+  figure.highlight {
+    background-color: $dark-background-raised;
+    border-color: $dark-border;
+    box-shadow: none;
+
+    &:before {
+      background-color: $dark-background-hover;
+    }
+  }
+
+  .highlight {
+    .err, .g, .l, .n, .p, .ge, .go, .gp, .gs, .gt, .ld, .na, .nl, .nn, .nx, .py, .w, .sd, .sh {
+      color: $dark-code-text;
+    }
+
+    .c, .cm, .c1, .sb {
+      color: $dark-code-comment;
+    }
+
+    .x, .gh, .gu, .kc, .no, .ni, .ne, .se {
+      color: mix(#fff, #cb4b16, 30%);
+    }
+
+    .gr, .kt, .sr {
+      color: mix(#fff, #dc322f, 30%);
+    }
+  }
+
+  /* Forms */
+
+  form legend {
+    color: $dark-text;
+    border-bottom-color: $dark-border-strong;
+  }
+
+  label {
+    color: $dark-text;
+  }
+
+  input,
+  textarea,
+  select {
+    color: $dark-text;
+    background-color: $dark-background-raised;
+    border-color: $dark-border-strong;
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    border-color: $dark-text-faint;
+  }
+
+  .form:before {
+    background-color: rgba($dark-background, 0.7);
+  }
+
+  #goog-wm-qt {
+    background-color: $dark-background-raised;
+    color: $dark-text;
+  }
+
+  /* Pages */
+
+  .page__content h2 {
+    border-bottom-color: $dark-border;
+  }
+
+  .page__share {
+    border-top-color: $dark-border;
+  }
+
+  .page__taxonomy-item {
+    border-color: $dark-border-strong;
+
+    &:hover {
+      color: $dark-link-hover;
+    }
+  }
+
+  .page__comments-title {
+    border-top-color: $dark-border;
+  }
+
+  .page__comments-form {
+    background: $dark-background-raised;
+  }
+
+  .comment:not(:last-child) {
+    border-bottom-color: $dark-border;
+  }
+
+  .comment__avatar {
+    border-color: $dark-border;
+  }
+
+  .page__related {
+    border-top-color: $dark-border;
+  }
+
+  /* Archives */
+
+  .archive__subtitle {
+    border-bottom-color: $dark-border;
+  }
+
+  .feature__wrapper {
+    border-bottom-color: $dark-border;
+  }
+
+  /* Sidebar: the list of contacts is a white drop-down on small screens and
+     transparent on large ones. */
+
+  .author__avatar img {
+    border-color: $dark-border;
+  }
+
+  .author__urls {
+    background: $dark-background-raised;
+    border-color: $dark-border;
+
+    @include breakpoint($large) {
+      background: transparent;
+    }
+
+    &:before {
+      border-color: $dark-border transparent;
+    }
+
+    &:after {
+      border-color: $dark-background-raised transparent;
+    }
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  html {
+    background-color: $dark-background;
+    color-scheme: dark;
+  }
+
+  @include dark-mode;
+}
