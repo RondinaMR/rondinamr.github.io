@@ -52,15 +52,26 @@
   <meta property="og:description" content="{{ seo_description }}">
 {% endif %}
 
+{% comment %}
+  Image for link previews on social media: header.og_image (only for previews, no banner on the
+  page), else the header image or overlay image. A path is taken from /images/, like other images.
+{% endcomment %}
+{% assign og_image = page.header.og_image | default: page.header.image | default: page.header.overlay_image %}
+{% if og_image %}
+  {% unless og_image contains "://" %}
+    {% assign og_image = og_image | prepend: "/images/" | prepend: base_path %}
+  {% endunless %}
+{% endif %}
+
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
   <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:url" content="{{ canonical_url }}">
 
-  {% if page.header.image %}
+  {% if og_image %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+    <meta name="twitter:image" content="{{ og_image }}">
   {% else %}
     <meta name="twitter:card" content="summary">
     {% if site.og_image %}
@@ -71,6 +82,9 @@
   {% if seo_author_twitter %}
     <meta name="twitter:creator" content="@{{ seo_author_twitter }}">
   {% endif %}
+{% elsif og_image %}
+  {% comment %} X shows a large preview only with this tag; the rest it reads from og:*. {% endcomment %}
+  <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 
 {% if site.facebook %}
@@ -83,10 +97,8 @@
   {% endif %}
 {% endif %}
 
-{% if page.header.image %}
-  <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-{% elsif page.header.overlay_image %}
-  <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% if og_image %}
+  <meta property="og:image" content="{{ og_image }}">
 {% endif %}
 
 {% if page.date %}

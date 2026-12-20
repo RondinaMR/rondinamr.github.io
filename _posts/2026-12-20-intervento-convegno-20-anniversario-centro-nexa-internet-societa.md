@@ -9,6 +9,8 @@ tags:
   - "scienza"
   - "società"
   - "tecnologia"
+header:
+  og_image: "posts_2026-12-20_3.jpeg"
 published: true
 ---
 
