@@ -247,6 +247,8 @@
 }
 
 
+
+
 /*
    Page taxonomy
    ========================================================================== */
@@ -259,6 +261,12 @@
   strong {
     margin-right: 10px;
   }
+}
+
+.page__date {
+  color: mix(#fff, $gray, 25%);
+  font-family: $monospace;
+  font-size: $type-size-6;
 }
 
 .page__taxonomy-item {
